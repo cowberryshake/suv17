@@ -126,7 +126,7 @@ body.short #panel .tabs::before{transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 
 /* captions: a clean picture; under the pointer it steps back and the line appears in the space it leaves */
-#panel figure.cap{position:relative;display:block;overflow:hidden}
+#panel figure.cap{position:relative;display:block;overflow:hidden;padding:0}
 #panel figure.cap img,#panel figure.cap video{transform-origin:0 0;transition:transform .45s var(--mod)}
 #panel figure.cap figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:0 2px 1px;font-size:11px;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .45s var(--mod);pointer-events:none}
 #panel figure.cap.on{background:none}

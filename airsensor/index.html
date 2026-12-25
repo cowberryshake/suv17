@@ -122,14 +122,15 @@ body:not(.short) .s{display:none!important}
 .vs th,.vs td{font-weight:300;text-align:left;padding:8px 16px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .vs th{color:var(--muted);font-size:11px}
 
-/* Airsensor: фото - невысокими рядами одной высоты, вокруг много белого (человек, 25.12) */
-.stack{gap:44px}
-.row{display:flex;flex-wrap:wrap;gap:20px}
-.row figure{flex:0 0 auto;width:calc(var(--r) * var(--h,240px))}
-.row img{width:100%;height:auto}
-.grid.g2{gap:20px}
-.mid{max-width:820px}
-@media (max-width:980px){.stack{gap:28px}.row{gap:12px}.row figure{width:calc(50% - 6px)}.row figure.w{width:100%}.grid.g2{gap:12px}}
+/* Airsensor: одна сетка на всю страницу - 3 колонки, модуль квадратный; текст занимает модуль, картинка - 1, 2 или 3 (человек, 25.12: сетка сбилась) */
+.sec{container-type:inline-size}
+.mod{--g:20px;--n:3;--u:calc((100cqw - (var(--n) - 1) * var(--g)) / var(--n));display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--g)}
+#panel .mod figure,.mod figure{display:block;height:var(--u);min-width:0;overflow:hidden}
+.mod img{height:100%;object-fit:cover}
+.mod .w2{grid-column:span 2}.mod .w3{grid-column:span 3}
+.mod .t{display:grid;gap:16px;align-content:start;padding-right:20px}
+#panel .frame .facts,.frame .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:980px){.mod{--g:12px;--n:2}.mod .t,.mod .w3,.mod .m2{grid-column:1/-1}.mod .m2 img{object-position:50% 56%}#panel .mod .m0,.mod .m0{display:none}#panel .mod .w3{height:auto;aspect-ratio:3.114}.mod .t{padding:0 0 16px}#panel .frame .facts,.frame .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
 
 #panel .frame img,#panel .frame video,#panel .frame figure{border-radius:10px}
 #panel .frame{grid-template-columns:minmax(0,1fr);max-width:none;margin:0;padding:24px 24px 64px;display:grid}
@@ -223,7 +224,7 @@ body.short #panel .tabs::before{transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 
 /* captions: a clean picture; under the pointer it steps back and the line appears in the space it leaves */
-#panel figure.cap{position:relative;display:block;overflow:hidden}
+#panel figure.cap{position:relative;display:block;overflow:hidden;padding:0}
 #panel figure.cap img,#panel figure.cap video{transform-origin:0 0;transition:transform .45s var(--mod)}
 #panel figure.cap figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:0 2px 1px;font-size:11px;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .45s var(--mod);pointer-events:none}
 #panel figure.cap.on{background:none}
@@ -261,56 +262,17 @@ body.short #panel .tabs::before{transform:none}
 
   
 
-  <div class="grid g2">
-    <figure><img src="img/r_low.jpg" alt="The sensor under a duct wall with a cable plugged in and two lights on" width="1600" height="1200" loading="lazy"></figure>
-    <figure><img src="img/r_wave.jpg" alt="The body of the sensor with its wavy translucent shell" width="1600" height="1200" loading="lazy"></figure>
-  </div>
+  <div class="sec"><div class="mod"><figure class="w2"><img src="img/r_low.jpg" alt="The sensor under a duct wall with a cable plugged in and two lights on" width="1600" height="778" loading="lazy"></figure><figure class="m2"><img src="img/r_wave.jpg" alt="The body of the sensor with its wavy translucent shell" width="1080" height="1080" loading="lazy"></figure></div></div>
 
-  <div class="stack">
-    <div class="col">
-      <h2>It started as a junction box</h2>
-      <p>Yandex's facility team measured the air in its ducts with a large sensor built into a junction box. They needed many more, at a low cost.</p>
-      <p class="f">Ready-made sensors from abroad were expensive and hard to get in quantity. The team also wanted a device of its own that stays inside the local network.</p>
-    </div>
-    <div class="row" style="--h:270px"><figure style="--r:0.8000"><img src="img/b_1.jpg" alt="The earlier sensor: a grey junction box with a perforated tube" width="960" height="1200" loading="lazy"><figcaption>The earlier sensor</figcaption></figure><figure class=w style="--r:1.8750"><img src="img/b_0.jpg" alt="Two ready-made duct sensors on a desk" width="1200" height="640" loading="lazy"><figcaption>Ready-made sensors</figcaption></figure></div>
-  </div>
-  <div class="stack">
-    <div class="col">
-      <h2>Waves show what it does</h2>
-      <p>The device hangs in technical rooms where few people look at it. I still wanted it to look good. The waves on the shell follow the idea of moving air, and the body keeps the superellipse of Yandex devices.</p>
-    </div>
-    <figure class="mid"><img src="img/r_macro.jpg" alt="Close-up of the printed layers and waves on the shell" width="1920" height="1080" loading="lazy"></figure>
-    <div class="col f">
-      <p>The shell is one continuous line of clear plastic, printed with a 0.8 mm nozzle and a thick layer. These settings make it matte, and it scatters light. The wave pattern is parametric, so I could change it quickly.</p>
-    </div>
-  </div>
+  <div class="sec"><div class="mod"><div class="t"><h2>It started as a junction box</h2><p>Yandex's facility team measured the air in its ducts with a large sensor built into a junction box. They needed many more, at a low cost.</p><p class="f">Ready-made sensors from abroad were expensive and hard to get in quantity. The team also wanted a device of its own that stays inside the local network.</p></div><figure><img src="img/b_1.jpg" alt="The earlier sensor: a grey junction box with a perforated tube" width="1000" height="1000" loading="lazy"><figcaption>The earlier sensor</figcaption></figure><figure><img src="img/b_0.jpg" alt="Two ready-made duct sensors on a desk" width="1000" height="1000" loading="lazy"><figcaption>Ready-made sensors</figcaption></figure></div></div>
 
-  <div class="stack">
-    <div class="col">
-      <h2>Made for our own 3D print farm</h2>
-      <p>I designed every plastic part for printing from the start, so the series needed no moulds.</p>
-    </div>
-    <figure><img src="img/r_explode.jpg" alt="Exploded view: bottom cover with light guides, wavy shell, port frame, body with the probe, and the mount" width="1920" height="820" loading="lazy"></figure>
-    <div class="grid g2 f">
-      <figure><img src="img/r_tip.jpg" alt="Blue lines of air passing through the window at the tip of the probe" width="1920" height="1080" loading="lazy"><figcaption>Air passes through the window at the tip</figcaption></figure>
-      <figure><img src="img/r_port.jpg" alt="Ethernet cable plugged into the framed port on the body" width="1600" height="900" loading="lazy"><figcaption>The cable plugs into a framed port</figcaption></figure>
-    </div>
-  </div>
+  <div class="sec"><div class="mod"><div class="t"><h2>Waves show what it does</h2><p>The device hangs in technical rooms where few people look at it. I still wanted it to look good. The waves on the shell follow the idea of moving air, and the body keeps the superellipse of Yandex devices.</p><p class="f">The shell is one continuous line of clear plastic, printed with a 0.8 mm nozzle and a thick layer. These settings make it matte, and it scatters light. The wave pattern is parametric, so I could change it quickly.</p></div><figure class="w2"><img src="img/r_macro.jpg" alt="Close-up of the printed layers and waves on the shell" width="1920" height="933" loading="lazy"></figure></div></div>
 
-  <div class="stack">
-    <div class="col">
-      <h2>From samples to a series</h2>
-      <p class="f">We tried several shells, covers and lights on working samples. A colleague designed the electronics from available components.</p>
-    </div>
-    <div class="row" style="--h:240px"><figure style="--r:0.8000"><img src="img/p_0.jpg" alt="Early sample with the wavy shell held in a hand" width="800" height="1000" loading="lazy"></figure><figure style="--r:0.8000"><img src="img/p_1.jpg" alt="Early sample from below, with the cable opening" width="800" height="1000" loading="lazy"></figure><figure style="--r:0.8000"><img src="img/p_2.jpg" alt="Prototype connected to an Ethernet cable, its light is on" width="800" height="1000" loading="lazy"></figure><figure style="--r:0.8000"><img src="img/p_3.jpg" alt="Bottom cover with two light guides" width="800" height="1000" loading="lazy"></figure></div>
-    <div class="f"><div class="row" style="--h:240px"><figure style="--r:1.0000"><img src="img/e_0.jpg" alt="Panel of small green sensor boards with white connectors" width="1000" height="1000" loading="lazy"><figcaption>Sensor boards for the series</figcaption></figure><figure style="--r:1.0000"><img src="img/e_1.jpg" alt="Panel of nine round boards with gold-coloured sensor modules" width="1000" height="1000" loading="lazy"><figcaption>Round boards with sensor modules</figcaption></figure></div></div>
-  </div>
+  <div class="sec"><div class="mod"><div class="t"><h2>Made for our own 3D print farm</h2><p>I designed every plastic part for printing from the start, so the series needed no moulds.</p></div><figure><img src="img/r_tip.jpg" alt="Blue lines of air passing through the window at the tip of the probe" width="1080" height="1080" loading="lazy"><figcaption>Air passes through the window at the tip</figcaption></figure><figure><img src="img/r_port.jpg" alt="Ethernet cable plugged into the framed port on the body" width="1200" height="1200" loading="lazy"><figcaption>The cable plugs into a framed port</figcaption></figure><figure class="w3 f"><img src="img/r_explode.jpg" alt="Exploded view: bottom cover with light guides, wavy shell, port frame, body with the probe, and the mount" width="1790" height="575" loading="lazy"></figure></div></div>
 
-  <div class="row" style="--h:340px"><figure style="--r:0.8000"><img src="img/s_0.jpg" alt="Two open boxes filled with numbered finished sensors" width="960" height="1200" loading="lazy"><figcaption>A batch ready to ship</figcaption></figure><figure class=w style="--r:1.5000"><img src="img/s_1.jpg" alt="A sensor installed on a foil-covered duct, with two lights on" width="1500" height="1000" loading="lazy"><figcaption>On a duct</figcaption></figure></div>
-  <div class="col">
-    <h2>What happened next</h2>
-    <p>We made about 300 sensors. They are shipped and working, and the project is finished.</p>
-  </div>
+  <div class="sec"><div class="mod"><div class="t"><h2>From samples to a series</h2><p>We tried several shells, covers and lights on working samples. A colleague designed the electronics from available components.</p></div><figure><img src="img/p_0.jpg" alt="Early sample with the wavy shell held in a hand" width="1000" height="1000" loading="lazy"></figure><figure><img src="img/p_1.jpg" alt="Early sample from below, with the cable opening" width="1000" height="1000" loading="lazy"></figure><figure class="m0 f"><img src="img/p_2.jpg" alt="Prototype connected to an Ethernet cable, its light is on" width="1000" height="1000" loading="lazy"></figure><figure class="f"><img src="img/e_0.jpg" alt="Panel of small green sensor boards with white connectors" width="1000" height="1000" loading="lazy"><figcaption>Sensor boards for the series</figcaption></figure><figure class="f"><img src="img/e_1.jpg" alt="Panel of nine round boards with gold-coloured sensor modules" width="1000" height="1000" loading="lazy"><figcaption>Round boards with sensor modules</figcaption></figure></div></div>
+
+  <div class="sec"><div class="mod"><div class="t"><h2>What happened next</h2><p>We made about 300 sensors. They are shipped and working, and the project is finished.</p></div><figure><img src="img/s_0.jpg" alt="Two open boxes filled with numbered finished sensors" width="1000" height="1000" loading="lazy"><figcaption>A batch ready to ship</figcaption></figure><figure><img src="img/s_1.jpg" alt="A sensor installed on a foil-covered duct, with two lights on" width="1000" height="1000" loading="lazy"><figcaption>On a duct</figcaption></figure></div></div>
 
   <footer><span>Yurii Suvorov · Industrial designer</span><a href="/other/" data-id="other">Next: Other projects</a></footer>
 </div></main>
